@@ -24,7 +24,23 @@ In this implementation gamma below 1 brightens the image. Luminance-only equaliz
 - Parameter tuning and paired LOL evaluation script implemented (`evaluate.py`).
 - Optional paired-reference PSNR and SSIM evaluation implemented.
 - Synthetic demonstration included below.
-- **Real LOL dataset experiments are pending. The demonstration is not a LOL benchmark and does not establish which method is best.**
+- - LOL experiment completed on the 15 `eval15` test pairs (see Results).
+
+## Report and presentation
+- [Project report](report.pdf)
+- [Presentation, 5 slides](presentation.pdf)
+
+## Results
+Average PSNR on the 15 LOL test pairs. Higher means closer to the normal-light reference.
+
+| Method | Average PSNR | Best on |
+| --- | --- | --- |
+| Unprocessed input | 7.77 dB | 0 images |
+| Gamma correction (gamma = 0.3) | **16.66 dB** | 8 images |
+| Histogram equalization | 14.24 dB | 6 images |
+| CLAHE (clip limit = 8) | 12.90 dB | 1 image |
+
+The settings were chosen on 50 separate training pairs. No method was best for every image.
 
 ## Demonstration
 ![Synthetic low-light demonstration](results/demo/input_png/comparison.png)
@@ -72,7 +88,7 @@ All processing uses the original image dimensions. The script saves PNG outputs,
 ## Dataset and evaluation plan
 Use the paired low-light and normal-light photographs from the [official LOL project page](https://daooshee.github.io/BMVC2018website/). Download separately, follow the dataset's usage terms and keep dataset images out of Git. See `data/README.md`.
 
-Use the evaluation split for reporting. If adjusting parameters, use only training images and fix parameters before evaluation. Compare the unprocessed baseline and all three outputs against the corresponding normal-light reference. PSNR (dB) and SSIM are calculated on the three color channels with data range 255. Higher values mean closer reference similarity, but do not fully capture perceived image quality. Review noise, halos, saturation and loss of detail visually as well. Report the image count, settings and per-method averages alongside the CSV. No dataset measurements are claimed yet.
+Use the evaluation split for reporting. If adjusting parameters, use only training images and fix parameters before evaluation. Compare the unprocessed baseline and all three outputs against the corresponding normal-light reference. PSNR (dB) and SSIM are calculated on the three color channels with data range 255. Higher values mean closer reference similarity, but do not fully capture perceived image quality. Review noise, halos, saturation and loss of detail visually as well. Report the image count, settings and per-method averages alongside the CSV. 
 
 ## Files
 - `methods.py`: gamma, histogram equalization and CLAHE.
